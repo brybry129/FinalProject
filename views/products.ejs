@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>StitchyPix</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="productsController.js" defer></script>
+</head>
+<body>
+    <header>
+        <img id="logo" src="images\logo.png" alt="Logo for StitchyPix, includes stitched pixelated heart in a hoop">
+        <nav>
+            <ul id="navbar">
+                <li class="navbaritem"><a href="/">Home Page</a></li>
+                <li class="navbaritem"><a href="/products">Products Page</a></li>
+                <li class="navbaritem"><a href="/contact">Contact Page</a></li>
+            </ul>
+        </nav>
+
+        <div class="cart-container">
+            <div class="cart-icon" id="cartIcon">
+                🛒
+                <span class="item-count" id="itemCount">0</span>
+            </div>
+            <div class="cart-list" id="cartList">
+                <h2>Your Cart</h2>
+                <ul id="cartItems">
+
+                </ul>
+                <p>Subtotal: $<span id="subtotalPrice">0.00</span></p>
+                <p>Tax (7%): $<span id="taxPrice">0.00</span></p>
+                <p>Shipping/Processing (1%): $<span id="shippingPrice">0.00</span></p>
+                <p>Total: $<span id="totalPrice">0.00</span></p>
+                <button id="checkoutButton">Checkout</button>
+            </div>
+        </div>
+    </header>
+    <main>
+         <div class="products">
+            <h1>Our Products</h1>
+            <p>Explore our delightful collection of handmade cross stitch and embroidery pieces, each crafted with care and creativity. From charming home decor to thoughtful gifts, our products are designed to add a touch of personality and warmth to any space.</p>
+            <div id="productsDiv">
+                <% products.forEach(product => { %>
+                    <div class="product-card">
+                        <img class="product-image" src="images/<%= product.ImageUrl %>" alt="<%= product.Name %>">
+                        <h2><%= product.Name %></h2>
+                        <p><%= product.Description %></p>
+                        <p>Price: $<%= product.Cost %></p>
+                        <button class="add-to-cart" data-id="<%= product.Name %>" data-cost="<%= product.Cost %>">Add to Cart</button>
+                    </div>
+                <% }); %>
+            </div>
+         </div>
+    </main>
+    <footer>
+        <p>&copy; StitchyPix 2024. All rights reserved.</p>
+    </footer>
+</body>
+</html>
